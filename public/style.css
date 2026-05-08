@@ -31,6 +31,52 @@ body {
   padding: 32px 0 40px;
 }
 
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(31, 41, 55, 0.42);
+  backdrop-filter: blur(10px);
+  z-index: 20;
+}
+
+.login-overlay.hidden {
+  display: none;
+}
+
+.login-card {
+  width: min(420px, 100%);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.login-card h2,
+.admin-user {
+  margin: 0;
+}
+
+.login-tip {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
 .hero {
   display: flex;
   justify-content: space-between;
@@ -75,6 +121,12 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.65);
   box-shadow: var(--shadow);
   font-weight: 600;
+}
+
+.admin-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .layout {
@@ -148,6 +200,11 @@ textarea:focus {
 
 textarea {
   resize: vertical;
+}
+
+input[type="file"] {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .primary-btn,
@@ -270,6 +327,32 @@ textarea {
   text-align: center;
 }
 
+.product-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.image-preview {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(180, 83, 9, 0.28);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--muted);
+  overflow: hidden;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
 .detail-title {
   font-size: 26px;
 }
@@ -293,6 +376,10 @@ textarea {
   color: var(--muted);
   background: rgba(255, 255, 255, 0.6);
   border-radius: 18px;
+}
+
+.hidden-panel {
+  display: none;
 }
 
 @media (max-width: 1024px) {

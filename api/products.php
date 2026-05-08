@@ -13,7 +13,9 @@ if ($method === "GET") {
     }
 
     $statement = $pdo->prepare(
-        "SELECT * FROM products WHERE name LIKE :keyword OR category LIKE :keyword ORDER BY id DESC"
+        "SELECT * FROM products
+         WHERE name LIKE :keyword OR category LIKE :keyword
+         ORDER BY id DESC"
     );
     $statement->execute([
         "keyword" => "%" . $keyword . "%"
@@ -23,18 +25,26 @@ if ($method === "GET") {
 }
 
 if ($method === "POST") {
-    $payload = normalizeProductPayload(getRequestBody());
-    $validationError = validateProduct($payload);
+    requireAuth();
 
+    $payload = normalizeProductPayload(getRequestData());
+    $uploadedImageUrl = saveUploadedImage();
+    if ($uploadedImageUrl !== null) {
+        $payload["image_url"] = $uploadedImageUrl;
+    }
+
+    $validationError = validateProduct($payload);
     if ($validationError !== null) {
         jsonResponse(["message" => $validationError], 400);
     }
 
     $statement = $pdo->prepare(
-        "INSERT INTO products (name, category, price, stock, description)
-         VALUES (:name, :category, :price, :stock, :description)"
+        "INSERT INTO products (name, category, price, stock, description, image_url)
+         VALUES (:name, :category, :price, :stock, :description, :image_url)"
     );
     $statement->execute($payload);
+
+    syncCategoriesFromProducts($pdo);
 
     $id = (int) $pdo->lastInsertId();
     $detailStatement = $pdo->prepare("SELECT * FROM products WHERE id = :id");

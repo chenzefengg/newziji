@@ -10,6 +10,10 @@ if ($id <= 0) {
 
 $method = $_SERVER["REQUEST_METHOD"];
 
+if ($method === "POST" && ($_SERVER["HTTP_X_HTTP_METHOD_OVERRIDE"] ?? "") === "PUT") {
+    $method = "PUT";
+}
+
 $findStatement = $pdo->prepare("SELECT * FROM products WHERE id = :id");
 $findStatement->execute(["id" => $id]);
 $existingProduct = $findStatement->fetch();
@@ -23,9 +27,18 @@ if ($method === "GET") {
 }
 
 if ($method === "PUT") {
-    $payload = normalizeProductPayload(getRequestBody());
-    $validationError = validateProduct($payload);
+    requireAuth();
 
+    $payload = normalizeProductPayload(getRequestData());
+    $uploadedImageUrl = saveUploadedImage();
+
+    if ($uploadedImageUrl !== null) {
+        $payload["image_url"] = $uploadedImageUrl;
+    } elseif ($payload["image_url"] === "") {
+        $payload["image_url"] = (string) ($existingProduct["image_url"] ?? "");
+    }
+
+    $validationError = validateProduct($payload);
     if ($validationError !== null) {
         jsonResponse(["message" => $validationError], 400);
     }
@@ -34,10 +47,17 @@ if ($method === "PUT") {
 
     $statement = $pdo->prepare(
         "UPDATE products
-         SET name = :name, category = :category, price = :price, stock = :stock, description = :description
+         SET name = :name,
+             category = :category,
+             price = :price,
+             stock = :stock,
+             description = :description,
+             image_url = :image_url
          WHERE id = :id"
     );
     $statement->execute($payload);
+
+    syncCategoriesFromProducts($pdo);
 
     $detailStatement = $pdo->prepare("SELECT * FROM products WHERE id = :id");
     $detailStatement->execute(["id" => $id]);
@@ -46,10 +66,12 @@ if ($method === "PUT") {
 }
 
 if ($method === "DELETE") {
+    requireAuth();
+
     $statement = $pdo->prepare("DELETE FROM products WHERE id = :id");
     $statement->execute(["id" => $id]);
 
-    jsonResponse(["message" => "删除成功"]);
+    jsonResponse(["message" => "商品删除成功"]);
 }
 
 jsonResponse(["message" => "不支持的请求方法"], 405);
