@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商品管理系统</title>
+    <link rel="stylesheet" href="/public/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Full Stack Product Demo</p>
+          <h1>商品管理系统</h1>
+          <p class="hero-text">
+            一个包含前端页面与后端 API 的商品 CRUD 示例项目，适合练习全栈开发。
+          </p>
+        </div>
+        <div class="hero-badge">
+          <span>前端</span>
+          <span>后端</span>
+          <span>CRUD</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <h2 id="form-title">新增商品</h2>
+            <button id="reset-btn" class="ghost-btn" type="button">清空</button>
+          </div>
+
+          <form id="product-form" class="product-form">
+            <input type="hidden" id="product-id" />
+
+            <label>
+              商品名称
+              <input id="name" name="name" type="text" placeholder="请输入商品名称" required />
+            </label>
+
+            <label>
+              商品分类
+              <input
+                id="category"
+                name="category"
+                type="text"
+                placeholder="请输入商品分类"
+                required
+              />
+            </label>
+
+            <div class="inline-fields">
+              <label>
+                商品价格
+                <input
+                  id="price"
+                  name="price"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="请输入价格"
+                  required
+                />
+              </label>
+
+              <label>
+                商品库存
+                <input
+                  id="stock"
+                  name="stock"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="请输入库存"
+                  required
+                />
+              </label>
+            </div>
+
+            <label>
+              商品描述
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                placeholder="请输入商品描述"
+                required
+              ></textarea>
+            </label>
+
+            <button class="primary-btn" type="submit">保存商品</button>
+            <p id="form-message" class="message"></p>
+          </form>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="panel-header">
+            <h2>商品列表</h2>
+            <div class="search-box">
+              <input id="search-input" type="text" placeholder="搜索名称或分类" />
+            </div>
+          </div>
+
+          <div id="product-list" class="product-list"></div>
+        </section>
+
+        <section class="panel detail-panel">
+          <div class="panel-header">
+            <h2>商品详情</h2>
+          </div>
+          <div id="product-detail" class="product-detail empty">
+            请选择左侧商品查看详情
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/public/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "机械键盘",
+    "category": "数码配件",
+    "price": 299,
+    "stock": 36,
+    "description": "支持热插拔的 87 键机械键盘，适合办公与游戏。"
+  },
+  {
+    "id": 2,
+    "name": "蓝牙耳机",
+    "category": "音频设备",
+    "price": 459,
+    "stock": 18,
+    "description": "降噪蓝牙耳机，续航持久，适合日常通勤。"
+  },
+  {
+    "id": 3,
+    "name": "人体工学椅",
+    "category": "办公家具",
+    "price": 899,
+    "stock": 12,
+    "description": "可调节腰靠和扶手，提升长时间办公舒适度。"
+  }
+]
